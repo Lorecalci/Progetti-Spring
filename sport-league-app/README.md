@@ -1,0 +1,60 @@
+Requisiti per l’esecuzione:
+
+- Java 21 installato
+- MySQL con un database chiamato `sport_league`
+- Maven per gestire le dipendenze
+
+Nel file `application.properties`, dovrai inserire le tue credenziali MySQL, ad esempio:
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/sport_league
+spring.datasource.username=root
+spring.datasource.password=1234
+spring.jpa.hibernate.ddl-auto=update
+
+Per testare il progetto:
+
+L'applicazione espone le API REST all'avvio su `http://localhost:8888`. Puoi testare i vari endpoint tramite strumenti come Postman, Insomnia o semplicemente usando un plugin HTTP da IntelliJ o Visual Studio Code.
+
+
+Relazione sul Progetto: Sport League App
+
+Sport League App è un'applicazione basata su Spring Boot progettata per la gestione di squadre e giocatori all'interno di un campionato sportivo. L'obiettivo principale del progetto è fornire un'API RESTful per eseguire operazioni CRUD (Create, Read, Update, Delete) sull’entità Team e Player, oltre a gestire le relazioni tra di esse. L'applicazione è collegata a un database MySQL, creato e gestito tramite phpMyAdmin, dove vengono memorizzati tutti i dati relativi a squadre e giocatori.
+
+L'applicazione segue un'architettura a livelli:
+
+Livello Controller (com.mycompany.controller): Questo livello gestisce le richieste HTTP in entrata e restituisce le risposte HTTP. I controller interagiscono con il livello di servizio per eseguire le operazioni di business.
+
+Livello Servizio (com.mycompany.service): Contiene la logica di business dell'applicazione. I servizi gestiscono le operazioni, interagendo con il livello di persistenza per recuperare o salvare i dati.
+
+Livello Repository (com.mycompany.repository): Questo livello si occupa dell'interazione con il database. Utilizza Spring Data JPA per fornire un'interfaccia astratta per le operazioni CRUD e per definire query personalizzate.
+
+Livello Modello/Entità (com.mycompany.datamodel): Contiene le classi che rappresentano le entità del dominio (Team e Player) e la loro mappatura al database tramite JPA.
+
+Livello DTO: L'uso di DTO (PlayerDto, TeamDto) nel livello di servizio e nei test indica una buona pratica per separare i dati esposti dall'API dalla rappresentazione interna delle entità.
+
+Oltre a questi livelli ho creato ed utilizzato una cartella serviceTest per effettuare i test automatici sui miei service.
+
+Funzionalità Implementate
+
+Le funzionalità che ho implementato nel mio progetto permettono:
+•	Visualizzare tutte le squadre (GET /api/teams) oppure soltanto una tramite l’utilizzo dell’id (GET /api/teams/{id}) oppure del nome della squadra (GET /api/teams/name/{name}) per rendere anche la ricerca più user-friendly.
+•	Creare una nuova squadra (POST /api/teams)
+•	Modificare una squadra (PUT /api/teams/{id})
+•	Eliminare una squadra tramite id (DELETE /api/teams/{id}) oppure tramite il nome della squadra (DELETE /api/teams/name/{name})
+•	Spostare un giocatore da una squadra ad un’altra cercando tramite il nome della squadra e nome e cognome giocatore passato nel body (PUT /api/teams/{teamName}/players)
+•	Rimuove un giocatore da una squadra tramite l’id della squadra e l’id del giocatore (DELETE api/teams/{teamId}/players/{playerId}) oppure tramite nome della squadra e del giocatore (DELETE api/teams/{teamName}/players/{lastName}/{firstName})
+•	Visualizzare tutti i giocatori (GET /api/players) oppure soltanto uno tramite l’utilizzo dell’id (GET /api/players/{id}) oppure del nome della squadra (GET /api/players/name/{lastName}/{firstName}) per rendere anche la ricerca più user-friendly.
+•	Creare un giocatore (POST /api/players)
+•	Modificare un giocatore (PUT /api/players/{id})
+•	Eliminare un giocatore tramite id (DELETE /api/players/{id}) oppure tramite il nome del giocatore (DELETE /api/players/byName/{lastName}/{firstName})
+
+Dipendenze utilizzate:
+
+Nel progetto Sport League App ho utilizzato diverse dipendenze fornite dal framework Spring Boot per semplificare lo sviluppo e la gestione dell’applicazione. La dipendenza spring-boot-starter-web consente di creare un’API REST per gestire le operazioni principali del campionato sportivo, mentre spring-boot-starter-data-jpa permette l'interazione con il database in modo semplice e strutturato grazie all’uso delle entità JPA. Il connettore mysql-connector-j viene utilizzato per collegare l’applicazione a un database MySQL, dove sono memorizzati i dati relativi a giocatori, squadre. Per il monitoraggio e il controllo dello stato dell’app è integrato spring-boot-starter-actuator, che espone endpoint utili per la diagnostica.
+Per quanto riguarda la fase di test, il progetto utilizza spring-boot-starter-test, che include strumenti essenziali per il testing delle componenti, insieme a junit-jupiter per scrivere e lanciare i test con JUnit 5, e mockito-junit-jupiter per simulare il comportamento di oggetti e dipendenze. Inoltre, è presente spring-security-test per eventuali test su logiche di sicurezza, anche se la sicurezza applicativa (spring-boot-starter-security) è attualmente commentata e non attiva. 
+
+Ulteriori implemteazioni future possibili sarebbero l'aggiunta dell'utilizzo della diprendenza Json Web tokens(jwt) che permetterebbe di gestire la sicurezza dei vari utenti che invece che il semplice player potrebbero diventare player, coach, admin aventi ruoli e di conseguenza permessi differenti nella gestione delle api rest. Con player e coach che avrebbero solo la possibilità di visualizzare gli altri utenti e gli altri team, mentre l'admin che avrebbe la possibilità di gestire tutte le azioni di crud e successivamente anche l'inserimento e l'aggiornamento delle partite e della classifica di eventuale un campionato composto da tutti i team creati in precedenza.
+Mi scuso nuovamente per non essere stato in grado di implementare questa parte ma sicuro sarà mio compito riprovarci nel futuro prossimo.   
+
+
